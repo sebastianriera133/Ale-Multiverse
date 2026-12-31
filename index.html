@@ -12,84 +12,166 @@
 html{scroll-behavior:smooth}
 
 body{
-  margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff8ed;
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:#fff8ed;
   background:linear-gradient(145deg,#a71932 0%,#e33c45 48%,#087943 100%);
-  overflow-x:hidden
+  overflow-x:hidden;
 }
 
 body:before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.17;
-  background-image:radial-gradient(#fff 1px,transparent 2px);background-size:35px 35px
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.17;
+  background-image:radial-gradient(#fff 1px,transparent 2px);
+  background-size:35px 35px;
 }
 
 .page{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:45px 18px;position:relative;z-index:1
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:45px 18px;
+  position:relative;
+  z-index:1;
 }
 
 .card{
-  width:min(760px,100%);padding:38px 25px;text-align:center;position:relative;z-index:2;
-  background:rgba(48,13,25,.94);border:2px solid #eacb80;border-radius:25px;
-  box-shadow:0 20px 65px #31000b88
+  width:min(760px,100%);
+  padding:38px 25px;
+  text-align:center;
+  position:relative;
+  z-index:2;
+  background:rgba(48,13,25,.94);
+  border:2px solid #eacb80;
+  border-radius:25px;
+  box-shadow:0 20px 65px #31000b88;
 }
 
-h1{font-size:clamp(35px,8vw,59px);line-height:1.15;color:#ffe5a8;margin:25px 0}
-h2{color:#ffe0a0;font-size:clamp(25px,6vw,38px)}
+h1{
+  font-size:clamp(35px,8vw,59px);
+  line-height:1.15;
+  color:#ffe5a8;
+  margin:25px 0;
+}
+
+h2{
+  color:#ffe0a0;
+  font-size:clamp(25px,6vw,38px);
+}
+
 p{line-height:1.7}
 .question{font-size:20px;margin:30px 0}
 
 .buttons{
-  display:flex;align-items:stretch;justify-content:center;
-  gap:14px;flex-wrap:wrap;margin-top:25px
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:25px;
 }
 
 button{
-  border:0;cursor:pointer;font-family:inherit;font-weight:bold;
-  transition:transform .25s,filter .25s
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:bold;
+  transition:transform .25s,filter .25s;
 }
 
 button:hover{filter:brightness(1.12)}
-#yes,#no{padding:16px 25px;border-radius:30px;font-size:15px}
+
+#yes,#no{
+  padding:16px 25px;
+  border-radius:30px;
+  font-size:15px;
+}
+
 #yes{color:white;background:#16834d}
 #no{color:white;background:#b52f3c}
 
 #noMessage{
-  min-height:40px;color:#ffd0d4;font-size:17px;margin-top:25px
+  min-height:40px;
+  color:#ffd0d4;
+  font-size:17px;
+  margin-top:25px;
 }
 
 .music{
-  display:block;width:min(520px,100%);margin:18px auto 0;padding:17px 20px;
-  border-radius:16px;color:#72233d;background:linear-gradient(135deg,#ffe4ec,#f3a9c3);
-  border:3px solid #fff0f4;box-shadow:0 8px 25px #0005;font-size:16px
+  display:block;
+  width:min(520px,100%);
+  margin:18px auto 0;
+  padding:17px 20px;
+  border-radius:16px;
+  color:#72233d;
+  background:linear-gradient(135deg,#ffe4ec,#f3a9c3);
+  border:3px solid #fff0f4;
+  box-shadow:0 8px 25px #0005;
+  font-size:16px;
 }
 
-.music small{display:block;font-size:12px;font-weight:normal;margin-top:7px}
-.musicStatus{font-size:13px;color:#f5d4dc;min-height:20px;margin:12px 0 0}
+.musicStatus{
+  font-size:13px;
+  color:#f5d4dc;
+  min-height:20px;
+  margin:12px 0 0;
+}
+
 .hidden{display:none!important}
 
 .letter{
-  text-align:left;padding:25px;margin-top:25px;border-left:4px solid #e9c77f;
-  border-radius:5px 14px 14px 5px;background:rgba(255,255,255,.075);
-  font-size:17px;line-height:1.95
+  text-align:left;
+  padding:25px;
+  margin-top:25px;
+  border-left:4px solid #e9c77f;
+  border-radius:5px 14px 14px 5px;
+  background:rgba(255,255,255,.075);
+  font-size:17px;
+  line-height:1.95;
 }
 
 .letter p{margin:0 0 22px}
 
 .divider{
-  height:2px;margin:40px 0;
-  background:linear-gradient(90deg,transparent,#f5d28a,transparent)
+  height:2px;
+  margin:40px 0;
+  background:linear-gradient(90deg,transparent,#f5d28a,transparent);
 }
 
 #multiverse{padding-top:20px}
-#shrekArea{margin-top:30px;animation:appear .7s ease}
 
-#shrekArea img{
-  display:block;width:min(360px,90%);max-height:390px;
-  object-fit:contain;margin:0 auto 15px;border-radius:12px
+#shrekArea{
+  margin-top:30px;
+  animation:appear .7s ease;
 }
 
-.shrekText{color:#e4c98f;font-size:18px;line-height:1.6}
-.footer{margin-top:35px;font-size:12px;letter-spacing:2px;color:#f0c9c8}
+#shrekArea img{
+  display:block;
+  width:min(360px,90%);
+  max-height:390px;
+  object-fit:contain;
+  margin:0 auto 15px;
+  border-radius:12px;
+}
+
+.shrekText{
+  color:#e4c98f;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.footer{
+  margin-top:35px;
+  font-size:12px;
+  letter-spacing:2px;
+  color:#f0c9c8;
+}
 
 @keyframes appear{
   from{opacity:0;transform:translateY(20px)}
@@ -99,59 +181,94 @@ button:hover{filter:brightness(1.12)}
 /* PRIMERA ANIMACIÓN: COLISIÓN MULTIVERSAL */
 
 #collision,#letterRain{
-  position:fixed;inset:0;z-index:30;overflow:hidden;
-  display:flex;align-items:center;justify-content:center
+  position:fixed;
+  inset:0;
+  z-index:30;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 #collision{
-  background:radial-gradient(ellipse at center,#4b245d 0%,#17152e 48%,#03040c 100%)
+  background:radial-gradient(ellipse at center,#4b245d 0%,#17152e 48%,#03040c 100%);
 }
 
 .spaceStars,.spaceStars:before,.spaceStars:after{
-  position:absolute;inset:-30%;content:"";
+  position:absolute;
+  inset:-30%;
+  content:"";
   background-image:radial-gradient(#fff 1px,transparent 2px);
-  background-size:47px 47px;animation:starsDrift 8s linear infinite
+  background-size:47px 47px;
+  animation:starsDrift 8s linear infinite;
 }
 
-.spaceStars:before{background-size:83px 83px;opacity:.6;animation-duration:12s}
-.spaceStars:after{background-size:121px 121px;opacity:.35;animation-duration:17s}
+.spaceStars:before{
+  background-size:83px 83px;
+  opacity:.6;
+  animation-duration:12s;
+}
+
+.spaceStars:after{
+  background-size:121px 121px;
+  opacity:.35;
+  animation-duration:17s;
+}
 
 @keyframes starsDrift{
   to{transform:translate3d(-80px,110px,0)}
 }
 
 .universe{
-  position:absolute;width:min(55vw,440px);aspect-ratio:1;border-radius:50%;
+  position:absolute;
+  width:min(55vw,440px);
+  aspect-ratio:1;
+  border-radius:50%;
   border:2px solid #ffffff88;
-  box-shadow:inset 0 0 65px #fff5,0 0 45px currentColor;opacity:.8
+  box-shadow:inset 0 0 65px #fff5,0 0 45px currentColor;
+  opacity:.8;
 }
 
 .u1{
-  left:-35%;top:8%;color:#57c8ff;
-  background:radial-gradient(circle at 35% 30%,#a5e9ff,#2365b5 45%,#101a48 72%)
+  left:-35%;
+  top:8%;
+  color:#57c8ff;
+  background:radial-gradient(circle at 35% 30%,#a5e9ff,#2365b5 45%,#101a48 72%);
 }
 
 .u2{
-  right:-35%;bottom:4%;color:#ff845c;
-  background:radial-gradient(circle at 35% 30%,#ffe4a0,#d34c4c 45%,#42143b 72%)
+  right:-35%;
+  bottom:4%;
+  color:#ff845c;
+  background:radial-gradient(circle at 35% 30%,#ffe4a0,#d34c4c 45%,#42143b 72%);
 }
 
 .u3{
-  width:min(30vw,230px);right:15%;top:-25%;color:#d58cff;
-  background:radial-gradient(circle at 35% 30%,#f9d7ff,#853db0 55%,#211039)
+  width:min(30vw,230px);
+  right:15%;
+  top:-25%;
+  color:#d58cff;
+  background:radial-gradient(circle at 35% 30%,#f9d7ff,#853db0 55%,#211039);
 }
 
 .u4{
-  width:min(24vw,180px);left:18%;bottom:-24%;color:#8dffb2;
-  background:radial-gradient(circle at 35% 30%,#d9ffad,#2c9b68 55%,#12372e)
+  width:min(24vw,180px);
+  left:18%;
+  bottom:-24%;
+  color:#8dffb2;
+  background:radial-gradient(circle at 35% 30%,#d9ffad,#2c9b68 55%,#12372e);
 }
 
 .rift{
-  position:absolute;width:8px;height:150vh;left:50%;top:-25%;
+  position:absolute;
+  width:8px;
+  height:150vh;
+  left:50%;
+  top:-25%;
   background:linear-gradient(transparent,#fff,#ffb6ef,#fff,transparent);
   box-shadow:0 0 28px 12px #e6aaff;
   transform:rotate(32deg) scaleX(.4);
-  animation:riftOpen 4s ease-in-out forwards
+  animation:riftOpen 4s ease-in-out forwards;
 }
 
 @keyframes riftOpen{
@@ -161,15 +278,21 @@ button:hover{filter:brightness(1.12)}
 }
 
 .orbit{
-  position:absolute;width:75vw;height:28vw;max-height:260px;
-  border:3px solid #f7d68a;border-radius:50%;
-  transform:rotate(-28deg);box-shadow:0 0 30px #f7d68a88;
-  animation:orbitCrash 5s ease-in-out forwards
+  position:absolute;
+  width:75vw;
+  height:28vw;
+  max-height:260px;
+  border:3px solid #f7d68a;
+  border-radius:50%;
+  transform:rotate(-28deg);
+  box-shadow:0 0 30px #f7d68a88;
+  animation:orbitCrash 5s ease-in-out forwards;
 }
 
 .orbit.two{
-  border-color:#8ce7ff;transform:rotate(35deg);
-  animation-name:orbitCrashTwo
+  border-color:#8ce7ff;
+  transform:rotate(35deg);
+  animation-name:orbitCrashTwo;
 }
 
 @keyframes orbitCrash{
@@ -185,9 +308,14 @@ button:hover{filter:brightness(1.12)}
 }
 
 .shockwave{
-  position:absolute;width:20px;height:20px;border:5px solid #fff;
-  border-radius:50%;box-shadow:0 0 35px 15px #fff,0 0 100px 45px #f29aff;
-  animation:shock 2.6s ease-out 5.2s forwards;opacity:0
+  position:absolute;
+  width:20px;
+  height:20px;
+  border:5px solid #fff;
+  border-radius:50%;
+  box-shadow:0 0 35px 15px #fff,0 0 100px 45px #f29aff;
+  animation:shock 2.6s ease-out 5.2s forwards;
+  opacity:0;
 }
 
 @keyframes shock{
@@ -196,16 +324,29 @@ button:hover{filter:brightness(1.12)}
 }
 
 .collisionTitle{
-  position:absolute;z-index:5;top:13%;width:100%;text-align:center;padding:0 12px;
-  color:#ffe9b9;font-size:clamp(22px,5vw,42px);
-  letter-spacing:clamp(2px,1vw,7px);text-shadow:0 0 25px #ff8aaf;
-  animation:cinematicTitle 12s ease forwards
+  position:absolute;
+  z-index:5;
+  top:13%;
+  width:100%;
+  text-align:center;
+  padding:0 12px;
+  color:#ffe9b9;
+  font-size:clamp(22px,5vw,42px);
+  letter-spacing:clamp(2px,1vw,7px);
+  text-shadow:0 0 25px #ff8aaf;
+  animation:cinematicTitle 12s ease forwards;
 }
 
 .collisionSub{
-  position:absolute;z-index:5;bottom:12%;color:#fff;text-align:center;
-  padding:0 15px;letter-spacing:3px;font-size:12px;
-  animation:cinematicTitle 12s ease forwards
+  position:absolute;
+  z-index:5;
+  bottom:12%;
+  color:#fff;
+  text-align:center;
+  padding:0 15px;
+  letter-spacing:3px;
+  font-size:12px;
+  animation:cinematicTitle 12s ease forwards;
 }
 
 @keyframes cinematicTitle{
@@ -214,42 +355,65 @@ button:hover{filter:brightness(1.12)}
 }
 
 .collisionHint{
-  position:absolute;z-index:5;bottom:6%;
-  font-size:10px;letter-spacing:2px;color:#eacb80
+  position:absolute;
+  z-index:5;
+  bottom:6%;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#eacb80;
 }
 
 /* SEGUNDA ANIMACIÓN: LETRAS ORDENADAS */
 
 #letterRain{
   background:radial-gradient(circle,#5b173a,#170d24 70%,#070711);
-  flex-direction:column;gap:28px;padding:100px 4vw 35px
+  flex-direction:column;
+  gap:28px;
+  padding:100px 4vw 35px;
 }
 
 .rainTitle{
-  position:relative;width:100%;text-align:center;color:#ffe5a8;
-  letter-spacing:3px;font-size:clamp(17px,4vw,30px);padding:0 15px
+  position:relative;
+  width:100%;
+  text-align:center;
+  color:#ffe5a8;
+  letter-spacing:3px;
+  font-size:clamp(17px,4vw,30px);
+  padding:0 15px;
 }
 
 #letterGrid{
   width:min(92vw,760px);
-  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));
-  gap:clamp(3px,1vw,8px);align-content:center;justify-content:center
+  display:grid;
+  grid-template-columns:repeat(13,minmax(0,1fr));
+  gap:clamp(3px,1vw,8px);
+  align-content:center;
+  justify-content:center;
 }
 
 .tile{
-  aspect-ratio:1/1.08;min-width:0;display:flex;
-  align-items:center;justify-content:center;
-  border:1px solid #ffe4a1;border-radius:5px;
+  aspect-ratio:1/1.08;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffe4a1;
+  border-radius:5px;
   background:linear-gradient(145deg,#b52f4c,#6e193c);
-  color:#fff4d8;font-family:Georgia,serif;font-weight:bold;
+  color:#fff4d8;
+  font-family:Georgia,serif;
+  font-weight:bold;
   font-size:clamp(11px,2.3vw,20px);
   box-shadow:0 5px 16px #0008,0 0 12px #ffb4d455;
-  opacity:0;transform:translateY(-110vh) rotate(-35deg);
-  animation:orderedTileFall .75s cubic-bezier(.2,.65,.35,1) var(--delay) forwards
+  opacity:0;
+  transform:translateY(-110vh) rotate(-35deg);
+  animation:orderedTileFall .75s cubic-bezier(.2,.65,.35,1) var(--delay) forwards;
 }
 
 .tile.space{
-  background:transparent;border-color:transparent;box-shadow:none
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
 }
 
 @keyframes orderedTileFall{
@@ -270,7 +434,7 @@ button:hover{filter:brightness(1.12)}
   *,*:before,*:after{
     scroll-behavior:auto!important;
     animation-duration:.01ms!important;
-    animation-iteration-count:1!important
+    animation-iteration-count:1!important;
   }
 }
 </style>
@@ -281,6 +445,8 @@ button:hover{filter:brightness(1.12)}
 <audio id="music" loop preload="none">
   <source src="chihiro.mp3" type="audio/mpeg">
 </audio>
+
+<!-- PORTADA -->
 
 <section class="page" id="cover">
   <main class="card">
@@ -307,7 +473,6 @@ button:hover{filter:brightness(1.12)}
 
     <button class="music" id="musicButton" onclick="activateMusic()">
       Se cayo aqui la musica, PRESIONALO O ME ENOJO
-      <small>CHIHIRO — Billie Eilish</small>
     </button>
 
     <p class="musicStatus" id="musicStatus">
@@ -319,7 +484,7 @@ button:hover{filter:brightness(1.12)}
 
 <!-- ANIMACIÓN DE COLISIÓN -->
 
-<div id="collision" class="hidden" aria-label="Animación de colisión de multiversos">
+<div id="collision" class="hidden">
   <div class="spaceStars"></div>
 
   <div class="universe u1"></div>
@@ -411,11 +576,8 @@ function activateMusic(){
   if(!musicPlaying){
     music.play().then(()=>{
       musicPlaying=true;
-
-      button.innerHTML=
-        "PAUSAR MUSICA<small>CHIHIRO — Billie Eilish</small>";
-
-      status.textContent="Reproduciendo CHIHIRO...";
+      button.textContent="PAUSAR MUSICA";
+      status.textContent="Reproduciendo música...";
     }).catch(()=>{
       status.textContent=
         "No se pudo reproducir. Revisá que chihiro.mp3 esté en el repositorio y volvé a presionar.";
@@ -424,10 +586,7 @@ function activateMusic(){
   }else{
     music.pause();
     musicPlaying=false;
-
-    button.innerHTML=
-      'Se cayo aqui la musica, PRESIONALO O ME ENOJO<small>CHIHIRO — Billie Eilish</small>';
-
+    button.textContent="Se cayo aqui la musica, PRESIONALO O ME ENOJO";
     status.textContent="Música pausada.";
   }
 }
@@ -453,7 +612,8 @@ function startLetterRain(){
   overlay.classList.remove("hidden");
   grid.replaceChildren();
 
-  // Las letras caen en el mismo orden de lectura y forman la frase completa.
+  // Las letras caen en el mismo orden de lectura
+  // y forman la frase completa.
   const phrase="hecho por shebas para el cumple y finalmente navidad";
 
   [...phrase].forEach((character,index)=>{
