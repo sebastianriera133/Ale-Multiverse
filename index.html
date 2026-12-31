@@ -1,1 +1,320 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño multiverso para Ale</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #f7f0e6;
+  background:
+    radial-gradient(ellipse at top, #283b51 0%, #101827 55%, #090d16 100%);
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 18px;
+  position: relative;
+}
+
+.card {
+  width: min(650px, 100%);
+  padding: 40px 25px;
+  border: 1px solid rgba(202, 174, 120, .55);
+  border-radius: 22px;
+  background: rgba(13, 20, 32, .91);
+  box-shadow: 0 20px 70px #0008;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: #d9bd87;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(39px, 9vw, 65px);
+  margin: 25px 0;
+  color: #f4e6cb;
+}
+
+h2 {
+  color: #d9bd87;
+  font-size: 29px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.question {
+  font-size: 20px;
+  margin: 30px 0;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .25s ease;
+}
+
+#yes {
+  color: white;
+  background: #25844f;
+}
+
+#no {
+  color: white;
+  background: #b52f3c;
+}
+
+#noMessage {
+  min-height: 40px;
+  color: #f0b6bd;
+  font-size: 17px;
+  margin-top: 25px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.letter {
+  text-align: left;
+  padding: 25px;
+  margin-top: 25px;
+  border-left: 3px solid #b99b68;
+  border-radius: 5px 14px 14px 5px;
+  background: rgba(255,255,255,.045);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.letter p {
+  margin: 0 0 18px;
+}
+
+.gold {
+  color: #e2c68f;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b99b68, transparent);
+  margin: 35px 0;
+}
+
+#multiverse {
+  padding-top: 45px;
+}
+
+#shrekArea {
+  margin-top: 30px;
+  animation: appear .7s ease;
+}
+
+#shrekArea img {
+  display: block;
+  width: min(360px, 90%);
+  max-height: 390px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+  border-radius: 12px;
+}
+
+.shrekText {
+  color: #e4c98f;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.star {
+  position: fixed;
+  color: #d8c08e;
+  opacity: .5;
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; }
+  to { opacity: .8; }
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9e9b9b;
+}
+</style>
+</head>
+
+<body>
+
+<section class="page" id="cover">
+  <main class="card">
+    <div class="eyebrow">A new year, a new universe</div>
+
+    <h1>Hola, Feliz año Ale!</h1>
+
+    <p class="question">
+      Antes de continuar, tenemos que comprobar algo...
+    </p>
+
+    <p>¿Realmente querés ver lo que sigue?</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="continuePage()">
+        SÍ, QUIERO SEGUIR
+      </button>
+
+      <button id="no" onclick="wrongButton()">
+        NO
+      </button>
+    </div>
+
+    <p id="noMessage"></p>
+
+    <div class="footer">UN PEQUEÑO VIAJE ENTRE UNIVERSOS</div>
+  </main>
+</section>
+
+<section class="page hidden" id="letterPage">
+  <main class="card">
+    <div class="eyebrow">Multiverso número uno</div>
+
+    <h2>Antes de seguir...</h2>
+
+    <div class="letter">
+      <p>Esta pagina fue hecha gracias a que sebas porfin aprendio algo durante la ingeniería jaja, pero ha tenido cambios constantes en los ultimos meses por razones obvias, este “Presente” está dividido en 3 links distintos donde solo vas a poder acceder SI REALMENTE queres ver lo demas, nada malo ale jaja.</p>
+
+      <p>Era en un principio el presente que te quería enviar para tu cumple pero no senti que era adecuado porque practicamente dejamos de llevarnos muy bien, sabes a que me refiero, sin embargo mi ego es extramadamente fuerte y competitivo… solo con las personas que realmente me caen mal, con vos es diferente porque como te habras dado cuenta fuiste la que mas veces presente o mas tenia en mente siempre, es raro escribir todo este TEXTASO pero es un hibrido de todo sin embargooooo feliz año nuevo ale, para absolutamente siempre y aunque nos dejemos de llevar por muchos meses o años vas a ser no solo la chava sino una mujer extramadamente inteligente y que puede esperarse siempre tener lo mejor porque luchas por ello, te aprecio y bla bla bla bla, faltan mas cosas entonces segui scrolleando jajaja</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="multiverse">
+      <h2>Fin del primer multiverso</h2>
+
+      <p class="question">
+        ¿Querés ver el siguiente?
+      </p>
+
+      <button id="nextButton" onclick="showShrek()">
+        Si presionas este boton saldras al siguiente multiverso
+      </button>
+
+      <div id="shrekArea" class="hidden">
+        <img src="shrek.png" alt="Shrek">
+
+        <p class="shrekText">
+          Envia este shrek en captura de pantalla al chat de WhatsApp si queres seguir
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">CONTINUAR ES TU DECISIÓN, ALE.</div>
+  </main>
+</section>
+
+<script>
+let attempts = 0;
+
+function wrongButton() {
+  attempts++;
+
+  const button = document.getElementById("no");
+  const message = document.getElementById("noMessage");
+
+  message.textContent = Array(attempts)
+    .fill("Boton incorrecto, shebas espera el otro")
+    .join(" ");
+
+  const scale = Math.min(1 + attempts * 0.16, 3);
+  button.style.transform = "scale(" + scale + ")";
+}
+
+function continuePage() {
+  document.getElementById("cover").classList.add("hidden");
+  document.getElementById("letterPage").classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function showShrek() {
+  document.getElementById("shrekArea").classList.remove("hidden");
+  document.getElementById("nextButton").classList.add("hidden");
+
+  setTimeout(function() {
+    document.getElementById("shrekArea").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 100);
+}
+
+// Estrellas decorativas
+for (let i = 0; i < 35; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = (8 + Math.random() * 12) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
