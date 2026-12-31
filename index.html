@@ -5,431 +5,273 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#a71932">
-<title>Ale Multiverse — Segundo universo</title>
+<title>Un pequeño multiverso para Ale</title>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 
 body{
-  margin:0;
-  font-family:Georgia,serif;
-  color:#fff8ed;
-  background:linear-gradient(145deg,#a71932,#e33c45 45%,#087943);
-  min-height:100vh;
-  overflow-x:hidden;
+  margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff8ed;
+  background:linear-gradient(145deg,#a71932 0%,#e33c45 48%,#087943 100%);
+  overflow-x:hidden
 }
 
 body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.15;
-  background-image:radial-gradient(#fff 1px,transparent 2px);
-  background-size:35px 35px;
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.17;
+  background-image:radial-gradient(#fff 1px,transparent 2px);background-size:35px 35px
 }
 
-section{
-  min-height:100vh;
-  padding:55px 18px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  position:relative;
+.page{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:45px 18px;position:relative;z-index:1
 }
 
 .card{
-  position:relative;
-  z-index:3;
-  width:min(760px,100%);
-  padding:35px 25px;
-  text-align:center;
-  background:rgba(48,13,25,.93);
-  border:2px solid #eacb80;
-  border-radius:25px;
-  box-shadow:0 20px 65px #31000b88;
+  width:min(760px,100%);padding:38px 25px;text-align:center;position:relative;z-index:2;
+  background:rgba(48,13,25,.94);border:2px solid #eacb80;border-radius:25px;
+  box-shadow:0 20px 65px #31000b88
 }
 
-.eyebrow{
-  color:#f5d68c;
-  letter-spacing:4px;
-  font-size:12px;
-  text-transform:uppercase;
-}
+h1{font-size:clamp(35px,8vw,59px);line-height:1.15;color:#ffe5a8;margin:25px 0}
+h2{color:#ffe0a0;font-size:clamp(25px,6vw,38px)}
+p{line-height:1.7}
+.question{font-size:20px;margin:30px 0}
 
-h1{
-  font-size:clamp(35px,8vw,59px);
-  line-height:1.15;
-  color:#ffe5a8;
-  margin:25px 0;
-}
-
-h2{
-  color:#ffe0a0;
-  font-size:clamp(25px,6vw,38px);
-}
-
-.intro{
-  font-size:19px;
-  line-height:1.8;
-  margin:25px auto;
-  max-width:620px;
-}
-
-.controls{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-  margin:35px auto 10px;
-  max-width:540px;
+.buttons{
+  display:flex;align-items:stretch;justify-content:center;
+  gap:14px;flex-wrap:wrap;margin-top:25px
 }
 
 button{
-  border:0;
-  cursor:pointer;
-  font-family:inherit;
-  font-weight:bold;
-  transition:transform .25s,filter .25s;
+  border:0;cursor:pointer;font-family:inherit;font-weight:bold;
+  transition:transform .25s,filter .25s
 }
 
 button:hover{filter:brightness(1.12)}
+#yes,#no{padding:16px 25px;border-radius:30px;font-size:15px}
+#yes{color:white;background:#16834d}
+#no{color:white;background:#b52f3c}
 
-.start{
-  min-height:155px;
-  border-radius:13px;
-  background:
-    linear-gradient(#087b43aa,#087b43aa),
-    url("candy.png") center/cover;
-  color:white;
-  border:3px solid #f4d58e;
-  font-size:19px;
-  padding:15px;
-  box-shadow:0 8px 25px #0005;
+#noMessage{
+  min-height:40px;color:#ffd0d4;font-size:17px;margin-top:25px
 }
 
 .music{
-  min-height:155px;
-  border-radius:13px;
-  background:linear-gradient(145deg,#ffe7e9,#f5b9c5);
-  color:#76283e;
-  border:3px solid #fff1ef;
-  font-size:17px;
-  padding:15px;
-  box-shadow:0 8px 25px #0005;
+  display:block;width:min(520px,100%);margin:18px auto 0;padding:17px 20px;
+  border-radius:16px;color:#72233d;background:linear-gradient(135deg,#ffe4ec,#f3a9c3);
+  border:3px solid #fff0f4;box-shadow:0 8px 25px #0005;font-size:16px
 }
 
-.small-note{
-  font-size:13px;
-  color:#f3d5d2;
-  margin-top:15px;
-}
-
+.music small{display:block;font-size:12px;font-weight:normal;margin-top:7px}
+.musicStatus{font-size:13px;color:#f5d4dc;min-height:20px;margin:12px 0 0}
 .hidden{display:none!important}
 
 .letter{
-  text-align:left;
-  font-size:17px;
-  line-height:1.95;
-  padding:25px;
-  border-radius:15px;
-  background:rgba(255,255,255,.075);
-  border-left:4px solid #e9c77f;
-  margin-top:25px;
+  text-align:left;padding:25px;margin-top:25px;border-left:4px solid #e9c77f;
+  border-radius:5px 14px 14px 5px;background:rgba(255,255,255,.075);
+  font-size:17px;line-height:1.95
 }
 
 .letter p{margin:0 0 22px}
-.gold{color:#f7d58e}
 
 .divider{
-  height:2px;
-  margin:40px 0;
-  background:linear-gradient(90deg,transparent,#f5d28a,transparent);
+  height:2px;margin:40px 0;
+  background:linear-gradient(90deg,transparent,#f5d28a,transparent)
 }
 
-.down{
-  font-size:35px;
-  color:#ffe4a1;
-  margin:20px 0;
-  animation:bounce 1.2s infinite;
+#multiverse{padding-top:20px}
+#shrekArea{margin-top:30px;animation:appear .7s ease}
+
+#shrekArea img{
+  display:block;width:min(360px,90%);max-height:390px;
+  object-fit:contain;margin:0 auto 15px;border-radius:12px
 }
 
-@keyframes bounce{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(13px)}
+.shrekText{color:#e4c98f;font-size:18px;line-height:1.6}
+.footer{margin-top:35px;font-size:12px;letter-spacing:2px;color:#f0c9c8}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-/* Imágenes cayendo detrás del contenido */
+/* PRIMERA ANIMACIÓN: COLISIÓN MULTIVERSAL */
 
-.falling{
-  position:fixed;
-  top:-180px;
-  z-index:1;
-  pointer-events:none;
-  width:85px;
-  height:110px;
-  object-fit:contain;
-  animation:fall linear forwards;
-  filter:drop-shadow(0 5px 8px #0006);
+#collision,#letterRain{
+  position:fixed;inset:0;z-index:30;overflow:hidden;
+  display:flex;align-items:center;justify-content:center
 }
-
-@keyframes fall{
-  to{transform:translateY(120vh) rotate(360deg)}
-}
-
-/* Animación multiversal */
 
 #collision{
-  position:fixed;
-  inset:0;
-  z-index:20;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:radial-gradient(circle at center,#42244f,#11152c 55%,#03040d);
+  background:radial-gradient(ellipse at center,#4b245d 0%,#17152e 48%,#03040c 100%)
 }
 
-.space-stars{
-  position:absolute;
-  inset:0;
-  background-image:
-    radial-gradient(white 1px,transparent 2px),
-    radial-gradient(#e8caff 1px,transparent 2px);
-  background-size:43px 43px,79px 79px;
-  animation:starMove 10s linear infinite;
+.spaceStars,.spaceStars:before,.spaceStars:after{
+  position:absolute;inset:-30%;content:"";
+  background-image:radial-gradient(#fff 1px,transparent 2px);
+  background-size:47px 47px;animation:starsDrift 8s linear infinite
 }
 
-@keyframes starMove{
-  to{background-position:0 250px,100px 350px}
+.spaceStars:before{background-size:83px 83px;opacity:.6;animation-duration:12s}
+.spaceStars:after{background-size:121px 121px;opacity:.35;animation-duration:17s}
+
+@keyframes starsDrift{
+  to{transform:translate3d(-80px,110px,0)}
 }
 
-.planet{
-  position:absolute;
-  border-radius:50%;
-  box-shadow:inset -30px -20px 35px #0009,0 0 35px #ffffff55;
+.universe{
+  position:absolute;width:min(55vw,440px);aspect-ratio:1;border-radius:50%;
+  border:2px solid #ffffff88;
+  box-shadow:inset 0 0 65px #fff5,0 0 45px currentColor;opacity:.8
 }
 
-.planet-one{
-  width:210px;height:210px;
-  left:-250px;top:18%;
-  background:radial-gradient(circle at 30% 30%,#9edaff,#2679bd 55%,#10264d);
-  animation:planetOne 4s ease-in forwards;
+.u1{
+  left:-35%;top:8%;color:#57c8ff;
+  background:radial-gradient(circle at 35% 30%,#a5e9ff,#2365b5 45%,#101a48 72%)
 }
 
-.planet-two{
-  width:240px;height:240px;
-  right:-270px;bottom:15%;
-  background:radial-gradient(circle at 35% 30%,#ffdc8b,#b84d35 55%,#43152b);
-  animation:planetTwo 4.2s ease-in forwards;
+.u2{
+  right:-35%;bottom:4%;color:#ff845c;
+  background:radial-gradient(circle at 35% 30%,#ffe4a0,#d34c4c 45%,#42143b 72%)
 }
 
-.planet-three{
-  width:125px;height:125px;
-  left:25%;bottom:-160px;
-  background:radial-gradient(circle at 30% 30%,#c4f5a4,#318a50 60%,#123a2c);
-  animation:planetThree 5s ease-in forwards;
+.u3{
+  width:min(30vw,230px);right:15%;top:-25%;color:#d58cff;
+  background:radial-gradient(circle at 35% 30%,#f9d7ff,#853db0 55%,#211039)
 }
 
-.planet-four{
-  width:150px;height:150px;
-  right:20%;top:-180px;
-  background:radial-gradient(circle at 35% 25%,#f7b8ed,#783f9e 60%,#27163c);
-  animation:planetFour 5.2s ease-in forwards;
+.u4{
+  width:min(24vw,180px);left:18%;bottom:-24%;color:#8dffb2;
+  background:radial-gradient(circle at 35% 30%,#d9ffad,#2c9b68 55%,#12372e)
 }
 
-.planet-five{
-  width:95px;height:95px;
-  left:48%;top:-130px;
-  background:radial-gradient(circle at 30% 25%,#fff0b3,#e88a32 60%,#81302c);
-  animation:planetFive 5.5s ease-in forwards;
+.rift{
+  position:absolute;width:8px;height:150vh;left:50%;top:-25%;
+  background:linear-gradient(transparent,#fff,#ffb6ef,#fff,transparent);
+  box-shadow:0 0 28px 12px #e6aaff;
+  transform:rotate(32deg) scaleX(.4);
+  animation:riftOpen 4s ease-in-out forwards
 }
 
-@keyframes planetOne{
-  0%{transform:translate(0,0) rotate(0)}
-  75%{transform:translate(75vw,20vh) rotate(280deg)}
-  100%{transform:translate(95vw,35vh) rotate(360deg);opacity:0}
+@keyframes riftOpen{
+  0%{opacity:0;transform:rotate(32deg) scaleX(.1)}
+  45%{opacity:1;transform:rotate(32deg) scaleX(2)}
+  100%{opacity:.2;transform:rotate(32deg) scaleX(.2)}
 }
 
-@keyframes planetTwo{
-  0%{transform:translate(0,0) rotate(0)}
-  75%{transform:translate(-75vw,-20vh) rotate(-280deg)}
-  100%{transform:translate(-95vw,-35vh) rotate(-360deg);opacity:0}
+.orbit{
+  position:absolute;width:75vw;height:28vw;max-height:260px;
+  border:3px solid #f7d68a;border-radius:50%;
+  transform:rotate(-28deg);box-shadow:0 0 30px #f7d68a88;
+  animation:orbitCrash 5s ease-in-out forwards
 }
 
-@keyframes planetThree{
-  0%{transform:translate(0,0)}
-  75%{transform:translate(15vw,-65vh) rotate(240deg)}
-  100%{transform:translate(20vw,-75vh) rotate(360deg);opacity:0}
+.orbit.two{
+  border-color:#8ce7ff;transform:rotate(35deg);
+  animation-name:orbitCrashTwo
 }
 
-@keyframes planetFour{
-  0%{transform:translate(0,0)}
-  75%{transform:translate(-15vw,65vh) rotate(-240deg)}
-  100%{transform:translate(-20vw,75vh) rotate(-360deg);opacity:0}
+@keyframes orbitCrash{
+  0%{translate:-80vw 0;rotate:-40deg;opacity:0}
+  45%{opacity:1}
+  100%{translate:0 0;rotate:0deg;opacity:.15;scale:1.8}
 }
 
-@keyframes planetFive{
-  0%{transform:translate(0,0)}
-  75%{transform:translate(0,70vh) rotate(300deg)}
-  100%{transform:translate(0,85vh) rotate(360deg);opacity:0}
+@keyframes orbitCrashTwo{
+  0%{translate:80vw 0;rotate:40deg;opacity:0}
+  45%{opacity:1}
+  100%{translate:0 0;rotate:0deg;opacity:.15;scale:1.8}
 }
 
-.impact{
-  position:absolute;
-  left:50%;top:50%;
-  width:10px;height:10px;
-  border-radius:50%;
-  background:#fff8d8;
-  box-shadow:0 0 30px 15px #fff,0 0 90px 45px #f8a7ff;
-  opacity:0;
+.shockwave{
+  position:absolute;width:20px;height:20px;border:5px solid #fff;
+  border-radius:50%;box-shadow:0 0 35px 15px #fff,0 0 100px 45px #f29aff;
+  animation:shock 2.6s ease-out 5.2s forwards;opacity:0
 }
 
-.impact-one{animation:explosion 2s ease-out 3.3s forwards}
-.impact-two{
-  animation:explosion 2s ease-out 5s forwards;
-  box-shadow:0 0 35px 15px #ffe8a1,0 0 100px 50px #ff553e;
-}
-
-@keyframes explosion{
-  0%{transform:translate(-50%,-50%) scale(.1);opacity:1}
-  100%{transform:translate(-50%,-50%) scale(30);opacity:0}
-}
-
-.hero{
-  position:absolute;
-  z-index:5;
-  object-fit:contain;
-  filter:drop-shadow(0 8px 15px #000);
-}
-
-.spider{
-  width:min(35vw,260px);
-  left:-300px;top:35%;
-  animation:spiderSwing 5s cubic-bezier(.4,0,.2,1) 1s forwards;
-}
-
-.ogre{
-  width:min(32vw,240px);
-  right:-300px;bottom:12%;
-  animation:shrekEntrance 5s ease-in-out 3s forwards;
-}
-
-@keyframes spiderSwing{
-  0%{transform:translate(0,0) rotate(-25deg)}
-  25%{transform:translate(35vw,-15vh) rotate(20deg)}
-  50%{transform:translate(65vw,8vh) rotate(-15deg)}
-  75%{transform:translate(85vw,-10vh) rotate(15deg)}
-  100%{transform:translate(110vw,10vh) rotate(30deg)}
-}
-
-@keyframes shrekEntrance{
-  0%{transform:translate(0,0) rotate(20deg);opacity:0}
-  25%{opacity:1}
-  55%{transform:translate(-45vw,-12vh) rotate(-10deg)}
-  75%{transform:translate(-55vw,-5vh) rotate(5deg)}
-  100%{transform:translate(-110vw,-15vh) rotate(-25deg);opacity:0}
+@keyframes shock{
+  0%{opacity:1;scale:.1}
+  100%{opacity:0;scale:35}
 }
 
 .collisionTitle{
-  position:absolute;
-  z-index:7;
-  top:12%;
-  width:100%;
-  text-align:center;
-  font-size:clamp(19px,5vw,36px);
-  letter-spacing:5px;
-  color:#ffe8b6;
-  text-shadow:0 0 20px #ff8aaf;
-  animation:titleFade 10s forwards;
+  position:absolute;z-index:5;top:13%;width:100%;text-align:center;padding:0 12px;
+  color:#ffe9b9;font-size:clamp(22px,5vw,42px);
+  letter-spacing:clamp(2px,1vw,7px);text-shadow:0 0 25px #ff8aaf;
+  animation:cinematicTitle 12s ease forwards
 }
 
-.collisionSubtitle{
-  position:absolute;
-  z-index:7;
-  bottom:12%;
-  color:#fff;
-  letter-spacing:3px;
-  font-size:13px;
-  animation:titleFade 10s forwards;
+.collisionSub{
+  position:absolute;z-index:5;bottom:12%;color:#fff;text-align:center;
+  padding:0 15px;letter-spacing:3px;font-size:12px;
+  animation:cinematicTitle 12s ease forwards
 }
 
-@keyframes titleFade{
-  0%,75%{opacity:1}
+@keyframes cinematicTitle{
+  0%,72%{opacity:1}
   100%{opacity:0}
 }
 
-/* Portal de la segunda animación */
-
-.portalArea{
-  min-height:220px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  margin:25px 0;
+.collisionHint{
+  position:absolute;z-index:5;bottom:6%;
+  font-size:10px;letter-spacing:2px;color:#eacb80
 }
 
-.portal{
-  width:140px;height:140px;
-  border-radius:50%;
-  border:7px solid #f6d78e;
-  box-shadow:0 0 20px #f5d58e,0 0 55px #e33c45,inset 0 0 30px #fff;
-  background:radial-gradient(circle,#fff5d0,#bd2854 40%,#142e4a 75%);
-  animation:portal 3s ease-in-out infinite;
+/* SEGUNDA ANIMACIÓN: LETRAS ORDENADAS */
+
+#letterRain{
+  background:radial-gradient(circle,#5b173a,#170d24 70%,#070711);
+  flex-direction:column;gap:28px;padding:100px 4vw 35px
 }
 
-@keyframes portal{
-  0%,100%{transform:scale(.8) rotate(0);filter:hue-rotate(0)}
-  50%{transform:scale(1.12) rotate(180deg);filter:hue-rotate(60deg)}
+.rainTitle{
+  position:relative;width:100%;text-align:center;color:#ffe5a8;
+  letter-spacing:3px;font-size:clamp(17px,4vw,30px);padding:0 15px
 }
 
-.tony{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-  margin:25px 0;
-  text-align:left;
+#letterGrid{
+  width:min(92vw,760px);
+  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));
+  gap:clamp(3px,1vw,8px);align-content:center;justify-content:center
 }
 
-.tony img{
-  width:min(230px,100%);
-  border-radius:12px;
-  border:2px solid #eacb80;
+.tile{
+  aspect-ratio:1/1.08;min-width:0;display:flex;
+  align-items:center;justify-content:center;
+  border:1px solid #ffe4a1;border-radius:5px;
+  background:linear-gradient(145deg,#b52f4c,#6e193c);
+  color:#fff4d8;font-family:Georgia,serif;font-weight:bold;
+  font-size:clamp(11px,2.3vw,20px);
+  box-shadow:0 5px 16px #0008,0 0 12px #ffb4d455;
+  opacity:0;transform:translateY(-110vh) rotate(-35deg);
+  animation:orderedTileFall .75s cubic-bezier(.2,.65,.35,1) var(--delay) forwards
 }
 
-.quote{
-  flex:1;
-  min-width:200px;
-  color:#ffe4a1;
-  font-size:21px;
-  line-height:1.8;
+.tile.space{
+  background:transparent;border-color:transparent;box-shadow:none
 }
 
-.formLink{
-  display:inline-block;
-  margin:20px 0;
-  padding:14px 22px;
-  border-radius:30px;
-  background:#f4c9d2;
-  color:#76283e;
-  font-weight:bold;
-  text-decoration:none;
-}
-
-.end{
-  font-size:23px;
-  color:#ffe4a1;
-  margin-top:35px;
+@keyframes orderedTileFall{
+  0%{opacity:0;transform:translateY(-110vh) rotate(-35deg)}
+  70%{opacity:1;transform:translateY(8px) rotate(5deg)}
+  85%{transform:translateY(-4px) rotate(-2deg)}
+  100%{opacity:1;transform:translateY(0) rotate(0)}
 }
 
 @media(max-width:480px){
   .card{padding:30px 17px}
   .letter{padding:19px;font-size:16px}
-  .controls{gap:9px}
-  .start,.music{min-height:135px;font-size:15px}
+  .buttons{gap:10px}
+  #yes,#no{font-size:13px;padding:14px 18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important
+  }
 }
 </style>
 </head>
@@ -437,233 +279,219 @@ button:hover{filter:brightness(1.12)}
 <body>
 
 <audio id="music" loop preload="none">
-  <source src="take-me-home.mp3" type="audio/mpeg">
+  <source src="chihiro.mp3" type="audio/mpeg">
 </audio>
 
-<!-- PORTADA -->
-
-<section id="intro">
+<section class="page" id="cover">
   <main class="card">
-    <div class="eyebrow">Christmas multiverse experience</div>
 
-    <h1>Así que no te rendiste?</h1>
+    <h1>Hola, Feliz año Ale!</h1>
 
-    <p class="intro">
-      Pense que iba a ser como las piedras de la seleccion.
-      Esta parte tendra muuuuuuuuuuuuuucho textasoooo, so,
-      espero y si te quedes (y sobre todo no la haya hecho tan
-      mal pa aburrirte y por cierto si esto lo ve alguien mas
-      tendre que convertirme en DOOM.)
+    <p class="question">
+      Antes de continuar, tenemos que comprobar algo...
     </p>
 
-    <div class="controls">
-      <button class="start" onclick="startCollision()">
-        ENTRAR AL MULTIVERSO
+    <p>¿Realmente querés ver lo que sigue?</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="continuePage()">
+        SÍ, QUIERO SEGUIR
       </button>
 
-      <button class="music" onclick="activateMusic()" id="musicButton">
-        ACTIVAR MUSICA
-        <br><br>
-        la cual espero haber escogido bien
+      <button id="no" onclick="wrongButton()">
+        NO
       </button>
     </div>
 
-    <p class="small-note" id="musicStatus">
-      La música se puede activar cuando quieras.
+    <p id="noMessage"></p>
+
+    <button class="music" id="musicButton" onclick="activateMusic()">
+      Se cayo aqui la musica, PRESIONALO O ME ENOJO
+      <small>CHIHIRO — Billie Eilish</small>
+    </button>
+
+    <p class="musicStatus" id="musicStatus">
+      La música se activa al presionar el botón.
     </p>
+
   </main>
 </section>
 
-<!-- ANIMACIÓN MULTIVERSAL -->
+<!-- ANIMACIÓN DE COLISIÓN -->
 
-<div id="collision" class="hidden">
-  <div class="space-stars"></div>
+<div id="collision" class="hidden" aria-label="Animación de colisión de multiversos">
+  <div class="spaceStars"></div>
 
-  <div class="planet planet-one"></div>
-  <div class="planet planet-two"></div>
-  <div class="planet planet-three"></div>
-  <div class="planet planet-four"></div>
-  <div class="planet planet-five"></div>
+  <div class="universe u1"></div>
+  <div class="universe u2"></div>
+  <div class="universe u3"></div>
+  <div class="universe u4"></div>
 
-  <div class="impact impact-one"></div>
-  <div class="impact impact-two"></div>
-
-  <img class="hero spider" src="spiderman.png" alt="Spider-Man">
-  <img class="hero ogre" src="shrek2.png" alt="Shrek">
+  <div class="rift"></div>
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="shockwave"></div>
 
   <div class="collisionTitle">MULTIVERSE COLLISION</div>
-  <div class="collisionSubtitle">REALITIES ARE BREAKING...</div>
+  <div class="collisionSub">REALITIES ARE BREAKING...</div>
+  <div class="collisionHint">12 SECONDS TO CROSS THE UNIVERSE</div>
 </div>
 
-<!-- MENSAJE PRINCIPAL -->
+<!-- ANIMACIÓN DE LETRAS -->
 
-<section id="messageSection" class="hidden">
+<div id="letterRain" class="hidden">
+  <div class="rainTitle">UNA HISTORIA HECHA DE PEQUEÑOS MOMENTOS</div>
+  <div id="letterGrid"></div>
+</div>
+
+<!-- CARTA -->
+
+<section class="page hidden" id="letterPage">
   <main class="card">
 
-    <div class="eyebrow">Después del impacto...</div>
+    <div class="eyebrow">Multiverso número uno</div>
 
-    <h2>Ante todo, la honestidad.</h2>
+    <h2>Antes de seguir...</h2>
 
     <div class="letter">
-      <p>Ante todo la honestidad y nose porque sigo haciendo esto, siento que lo vas a olvidar (o si tengo mala suerte ni seguiste a este link jajaj) TENGO MIEDO ENTENDEME.</p>
+      <p>Esta pagina fue hecha gracias a que sebas porfin aprendio algo durante la ingeniería jaja, pero ha tenido cambios constantes en los ultimos meses por razones obvias, este “Presente” está dividido en 3 links distintos donde solo vas a poder acceder SI REALMENTE queres ver lo demas, nada malo ale jaja.</p>
 
-      <p>No pretendo hacer nada extraño ni raro, es mas, quedar en paz. Hace ya unos pares de meses intente hacer cosas que jamas habia hecho, lo hice pero por algun motivo del cual creo es culpa de Marvel con sus eventos multiversales; Te empeze a tomar mas en cuenta, NO como solo amistades e iba muuuuuuuuy en automatico, Por lo que, alejandra, Esta pagina debia llegar a vos ya que fue un borrador de tu cumple, el otro año sera extramadamente heavy y es raro pensar que poco a poco ya realmente nos alejamos bastante, pese a todo, Voy a estar ahi alegrandome de como vas en todo, lejos, super lejos, el dia de tu graduacion te aplaudire a la distancia, en tus cumples, en tus certificados, logros, chistes, todo. Espero el 2027 nos alegre a todos, se le aprecia (si sigo escribiendo mas me pongo a poner cosas mas gei y usted ya sabe el resto de la historia y lo que pense en estos diitas sobre vos, asi que reina siga siempre pa adelante.)</p>
+      <p>Era en un principio el presente que te quería enviar para tu cumple pero no senti que era adecuado porque practicamente dejamos de llevarnos muy bien, sabes a que me refiero, sin embargo mi ego es extramadamente fuerte y competitivo… solo con las personas que realmente me caen mal, con vos es diferente porque como te habras dado cuenta fuiste la que mas veces presente o mas tenia en mente siempre, es raro escribir todo este TEXTASO pero es un hibrido de todo sin embargooooo feliz año nuevo ale, para absolutamente siempre y aunque nos dejemos de llevar por muchos meses o años vas a ser no solo la chava sino una mujer extramadamente inteligente y que puede esperarse siempre tener lo mejor porque luchas por ello, te aprecio y bla bla bla bla, faltan mas cosas entonces segui scrolleando jajaja</p>
     </div>
 
     <div class="divider"></div>
 
-    <div class="down">↓ ↓ ↓</div>
+    <div id="multiverse">
+      <h2>Fin del primer multiverso</h2>
 
-    <h2>Solo seran 2 links</h2>
+      <p class="question">¿Querés ver el siguiente?</p>
 
-    <p class="intro">
-      la ingenieria llega hasta aca jaajaj
-      <span class="gold">PEROOOOOO..</span>
-    </p>
+      <button id="nextButton" onclick="showShrek()"
+        style="padding:15px 22px;border-radius:30px;background:#16834d;color:white">
+        Si presionas este boton saldras al siguiente multiverso
+      </button>
 
-    <div class="portalArea">
-      <div class="portal"></div>
-    </div>
+      <div id="shrekArea" class="hidden">
+        <img src="shrek.png" alt="Shrek">
 
-    <div class="letter">
-      <p>La puerta a un dia salir ya sabe siempre quedara abierta o por lo menos hasta que alguien me gane o atropellen jajaja usted sera quien tendra ese poder, yo jamas preguntare de eso again</p>
-    </div>
-
-    <div class="divider"></div>
-
-    <h2>Yyyyy...</h2>
-
-    <div class="tony">
-      <div class="quote">
-        Tal como dijo el Capitan america cuando le preguntaron sobre Iron Man:
-        <br><br>
-        <span class="gold">
-          "If u need me, If u need us, I will be there."
-        </span>
+        <p class="shrekText">
+          Envia este shrek en captura de pantalla al chat de WhatsApp si queres seguir
+        </p>
       </div>
-
-      <img src="tony.png" alt="Tony Stark">
     </div>
 
-    <div class="divider"></div>
-
-    <h2>And if you need me someday...</h2>
-
-    <p class="intro">Fill this:</p>
-
-    <a class="formLink"
-       href="https://docs.google.com/forms/d/e/1FAIpQLSffh5gNqAEiVQmJkIrLd9jqQHXiX925rNhIfPXm_7iS-ZkY8A/viewform?usp=publish-editor"
-       target="_blank" rel="noopener">
-       OPEN THE FORM
-    </a>
-
-    <p class="end">Cuidate ale, espero te haya gustado.</p>
+    <div class="footer">CONTINUAR ES TU DECISIÓN, ALE.</div>
 
   </main>
 </section>
 
 <script>
-let musicPlaying = false;
+let attempts=0;
+let musicPlaying=false;
+
+function wrongButton(){
+  attempts++;
+
+  const button=document.getElementById("no");
+
+  document.getElementById("noMessage").textContent=
+    Array(attempts)
+    .fill("Boton incorrecto, shebas espera el otro")
+    .join(" ");
+
+  button.style.transform=
+    "scale("+Math.min(1+attempts*.16,3)+")";
+}
 
 function activateMusic(){
-  const music = document.getElementById("music");
-  const button = document.getElementById("musicButton");
-  const status = document.getElementById("musicStatus");
+  const music=document.getElementById("music");
+  const button=document.getElementById("musicButton");
+  const status=document.getElementById("musicStatus");
 
   if(!musicPlaying){
     music.play().then(()=>{
-      musicPlaying = true;
-      button.innerHTML = "PAUSAR MUSICA";
-      status.textContent = "Reproduciendo música...";
+      musicPlaying=true;
+
+      button.innerHTML=
+        "PAUSAR MUSICA<small>CHIHIRO — Billie Eilish</small>";
+
+      status.textContent="Reproduciendo CHIHIRO...";
     }).catch(()=>{
-      status.textContent =
-        "No se pudo reproducir. Volvé a presionar el botón.";
+      status.textContent=
+        "No se pudo reproducir. Revisá que chihiro.mp3 esté en el repositorio y volvé a presionar.";
     });
+
   }else{
     music.pause();
-    musicPlaying = false;
-    button.innerHTML =
-      "ACTIVAR MUSICA<br><br>la cual espero haber escogido bien";
-    status.textContent = "Música pausada.";
+    musicPlaying=false;
+
+    button.innerHTML=
+      'Se cayo aqui la musica, PRESIONALO O ME ENOJO<small>CHIHIRO — Billie Eilish</small>';
+
+    status.textContent="Música pausada.";
   }
 }
 
-function startCollision(){
-  const collision = document.getElementById("collision");
+function continuePage(){
+  document.getElementById("cover").classList.add("hidden");
 
-  // Reiniciar las animaciones si se vuelve a ejecutar.
-  const oldCollision = collision;
-  oldCollision.classList.add("hidden");
+  const collision=document.getElementById("collision");
+  collision.classList.remove("hidden");
 
-  void oldCollision.offsetWidth;
-
-  oldCollision.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"instant"});
 
   setTimeout(()=>{
-    oldCollision.classList.add("hidden");
+    collision.classList.add("hidden");
+    startLetterRain();
+  },12000);
+}
 
-    document.getElementById("intro").classList.add("hidden");
-    document.getElementById("messageSection").classList.remove("hidden");
+function startLetterRain(){
+  const overlay=document.getElementById("letterRain");
+  const grid=document.getElementById("letterGrid");
 
-    scatterDebris();
+  overlay.classList.remove("hidden");
+  grid.replaceChildren();
+
+  // Las letras caen en el mismo orden de lectura y forman la frase completa.
+  const phrase="hecho por shebas para el cumple y finalmente navidad";
+
+  [...phrase].forEach((character,index)=>{
+    const tile=document.createElement("span");
+
+    tile.className="tile"+(character===" "?" space":"");
+    tile.textContent=character===" "?"":character;
+
+    tile.style.setProperty("--delay",(index*.085)+"s");
+
+    grid.appendChild(tile);
+  });
+
+  const duration=phrase.length*85+1900;
+
+  setTimeout(()=>{
+    overlay.classList.add("hidden");
+
+    document.getElementById("letterPage")
+      .classList.remove("hidden");
 
     window.scrollTo({top:0,behavior:"smooth"});
-  },10000);
+  },duration);
 }
 
-/* Imágenes que caen por detrás de la página */
+function showShrek(){
+  document.getElementById("shrekArea")
+    .classList.remove("hidden");
 
-const fallingPictures = [
-  "spiderman.png",
-  "shrek2.png",
-  "candy.png"
-];
+  document.getElementById("nextButton")
+    .classList.add("hidden");
 
-function makeFallingImage(){
-  const img = document.createElement("img");
-
-  img.src = fallingPictures[
-    Math.floor(Math.random()*fallingPictures.length)
-  ];
-
-  img.className = "falling";
-  img.style.left = Math.random()*95 + "vw";
-  img.style.animationDuration = (8+Math.random()*9) + "s";
-  img.style.width = (55+Math.random()*65) + "px";
-  img.style.height = (70+Math.random()*85) + "px";
-
-  document.body.appendChild(img);
-
-  setTimeout(()=>img.remove(),18000);
-}
-
-setInterval(makeFallingImage,1300);
-
-/* Restos visuales de la colisión */
-
-function scatterDebris(){
-  const pictures = [
-    "spiderman.png",
-    "shrek2.png",
-    "candy.png"
-  ];
-
-  for(let i=0;i<17;i++){
-    const img = document.createElement("img");
-
-    img.src = pictures[Math.floor(Math.random()*pictures.length)];
-    img.className = "falling";
-
-    img.style.left = Math.random()*95 + "vw";
-    img.style.top = Math.random()*95 + "vh";
-    img.style.width = (35+Math.random()*85) + "px";
-    img.style.height = (45+Math.random()*100) + "px";
-    img.style.animationDuration = "0s";
-    img.style.transform = "rotate(" + Math.random()*360 + "deg)";
-    img.style.opacity = ".45";
-
-    document.body.appendChild(img);
-  }
+  setTimeout(()=>{
+    document.getElementById("shrekArea").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  },100);
 }
 </script>
 
